@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl Stars Tracker</title>
+    <style>
+        :root {
+            --bg-top: #0b1220;
+            --bg-bottom: #1d4f6b;
+            --card: rgba(9, 15, 28, 0.78);
+            --line: rgba(255, 255, 255, 0.12);
+            --text: #eff6ff;
+            --muted: #a9bdd4;
+            --accent: #f59e0b;
+            --accent-2: #38bdf8;
+        }
+
+        body.light {
+            --bg-top: #fff7ed;
+            --bg-bottom: #e0f2fe;
+            --card: rgba(255, 252, 247, 0.9);
+            --line: rgba(148, 163, 184, 0.24);
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #d97706;
+            --accent-2: #0ea5e9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            font-family: "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(245, 158, 11, 0.24), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.16), transparent 35%),
+                linear-gradient(135deg, var(--bg-top) 0%, #172033 45%, var(--bg-bottom) 100%);
+            color: var(--text);
+        }
+
+        body.light {
+            background:
+                radial-gradient(circle at top left, rgba(249, 115, 22, 0.18), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.18), transparent 34%),
+                linear-gradient(145deg, #fff7ed 0%, #fefce8 42%, #e0f2fe 100%);
+        }
+
+        .layout {
+            width: min(980px, 100%);
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 0.95rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .select-wrap,
+        .theme-toggle,
+        .search-link {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .select-wrap {
+            padding: 0 14px;
+        }
+
+        select {
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            height: 42px;
+            font: inherit;
+            outline: none;
+            cursor: pointer;
+        }
+
+        option {
+            color: #0f172a;
+        }
+
+        .theme-toggle {
+            height: 42px;
+            padding: 0 16px;
+            color: var(--text);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hero {
+            width: min(720px, 100%);
+            padding: 40px;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            background: var(--card);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(18px);
+        }
+
+        body.light .hero {
+            box-shadow: 0 24px 70px rgba(148, 163, 184, 0.22);
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            line-height: 0.98;
+        }
+
+        p {
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-flex;
+            margin-top: 28px;
+            padding: 14px 20px;
+            border-radius: 999px;
+            color: #08111f;
+            background: linear-gradient(135deg, var(--accent), #fde68a);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            transform: translateY(-1px);
+        }
+
+        body.light .hero > a {
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.2);
+        }
+
+        .search-link {
+            margin-top: 0;
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        @media (max-width: 760px) {
+            .controls {
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .select-wrap,
+            .theme-toggle,
+            .search-link {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <header class="topbar">
+            <div class="brand">Brawl Stars Tracker</div>
+            <div class="controls">
+                <div class="select-wrap">
+                    <select id="language-select" aria-label="Sprache waehlen">
+                        <option value="de">Deutsch</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" type="button">Hellmodus</button>
+                <a class="search-link" href="/search.html" data-i18n="headerLink">Zur Suche</a>
+            </div>
+        </header>
+
+        <main class="hero">
+            <p class="eyebrow">Brawl Stars API</p>
+            <h1 data-i18n="heroTitle">Spielerdaten schnell durchsuchen</h1>
+            <p data-i18n="heroText">
+                Diese kleine Startseite fuehrt direkt zur Spielersuche. Dort kannst du
+                einen Spielertag wie <code>#8CG8LUJ</code> eingeben und die Profildaten
+                live ueber den lokalen API-Proxy abrufen.
+            </p>
+            <a href="/search.html" data-i18n="cta">Zur Suche</a>
+        </main>
+    </div>
+
+    <script>
+        const languageSelect = document.getElementById("language-select");
+        const themeToggle = document.getElementById("theme-toggle");
+
+        const translations = {
+            de: {
+                pageTitle: "Brawl Stars Tracker",
+                headerLink: "Zur Suche",
+                heroTitle: "Spielerdaten schnell durchsuchen",
+                heroText: "Diese kleine Startseite fuehrt direkt zur Spielersuche. Dort kannst du einen Spielertag wie <code>#8CG8LUJ</code> eingeben und die Profildaten live ueber den lokalen API-Proxy abrufen.",
+                cta: "Zur Suche",
+                themeLabelLight: "Hellmodus",
+                themeLabelDark: "Dunkelmodus",
+                htmlLang: "de"
+            },
+            en: {
+                pageTitle: "Brawl Stars Tracker",
+                headerLink: "Open Search",
+                heroTitle: "Search player data fast",
+                heroText: "This landing page takes you straight to player search. There you can enter a player tag like <code>#8CG8LUJ</code> and load profile data live through the local API proxy.",
+                cta: "Go to Search",
+                themeLabelLight: "Light mode",
+                themeLabelDark: "Dark mode",
+                htmlLang: "en"
+            }
+        };
+
+        let currentLanguage = localStorage.getItem("bst.language") || "de";
+        let currentTheme = localStorage.getItem("bst.theme") || "dark";
+
+        applyTheme(currentTheme);
+        applyLanguage(currentLanguage);
+
+        languageSelect.addEventListener("change", () => {
+            currentLanguage = languageSelect.value;
+            localStorage.setItem("bst.language", currentLanguage);
+            applyLanguage(currentLanguage);
+        });
+
+        themeToggle.addEventListener("click", () => {
+            currentTheme = currentTheme === "dark" ? "light" : "dark";
+            localStorage.setItem("bst.theme", currentTheme);
+            applyTheme(currentTheme);
+        });
+
+        function applyLanguage(language) {
+            const copy = translations[language] || translations.de;
+
+            document.documentElement.lang = copy.htmlLang;
+            document.title = copy.pageTitle;
+            languageSelect.value = language;
+
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                const key = element.dataset.i18n;
+                if (copy[key]) {
+                    element.innerHTML = copy[key];
+                }
+            });
+
+            updateThemeButtonLabel();
+        }
+
+        function applyTheme(theme) {
+            document.body.classList.toggle("light", theme === "light");
+            updateThemeButtonLabel();
+        }
+
+        function updateThemeButtonLabel() {
+            const copy = translations[currentLanguage] || translations.de;
+            themeToggle.textContent = currentTheme === "dark" ? copy.themeLabelLight : copy.themeLabelDark;
+        }
+    </script>
+</body>
+</html>
